@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   {% load static %}
+  <title>Poll Questions</title>
+ 
+ <link rel="stylesheet" href="{% static 'main/style.css' %}">
+</head>
+<body>
+
+  <main class="question-container">
+    <header class="header">
+      <h1>Poll Questions</h1>
+      <a href="#" class="create-btn">+ Create Your Own Poll</a>
+    </header>
+{% if  latest_question%}
+
+<section class="questions-list">
+    {% for polls  in latest_question %}
+      
+      
+      <div class="question-card">
+        <div class="question-text">
+          <h2>
+          {{ polls.question_text}}
+          </h2>
+          
+            <p>{{v.vote|length}} votes · {{polls.pub_date}}</p>
+          
+        </div>
+        <div class="question-actions">
+          <a href="{% url 'detail' polls.id %}" class="vote-btn">Vote</a>
+          <a href="#" class="result-btn">View Results</a>
+        </div>
+      </div>
+      
+        {% endfor %}
+  {% else %}
+  <p>No available Polls</P>
+{% endif %}
+        </main>
+    </section>
+</body>
+</html>

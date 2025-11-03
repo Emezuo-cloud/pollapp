@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vote on Poll</title>
+  {% load static %}
+   <link rel="stylesheet" href="{% static 'main/style.css' %}">
+</head>
+<body>
+
+  <main class="poll-container">
+    <header class="poll-header">
+      <h1>Vote on This Poll</h1>
+    </header>
+
+    <section class="poll-box">
+
+      <h2 class="poll-question">{{ question.question_text }}</h2>
+        {% for choice in question.choice_set.all %}
+      <form class="poll-options">
+        <label>
+          <input type="radio" name="vote" value="Dark Mode">
+          <span>{{ choice.choice_text }}</span>
+        </label>
+        
+      </form>
+      {% endfor %}
+    </section>
+  </main>
+
+</body>
+</html>
+
